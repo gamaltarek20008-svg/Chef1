@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="الشيف [اسمك] — خبير فنون الطهي الحديثة المعتمد دولياً. عشاء خاص، تقنيات حديثة، تطوير قوائم، ورش عمل."
+    />
+    <title>الشيف [اسمك] | Signature Culinary Arts</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============ توكينز سويسرية ============ */
+      :root {
+        --ink: #141414;
+        --surface: #ffffff;
+        --neutral: #f7f7f8;
+        --accent: #ff4f00;
+        --muted: #6f6f6f;
+        --hairline: rgba(20, 20, 20, 0.14);
+        --ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background: var(--surface);
+        color: var(--ink);
+        line-height: 1.8;
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--neutral);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--ink);
+        border-radius: 0;
+      }
+
+      /* خط الأرقام واللاتينية */
+      .num,
+      .display-en {
+        font-family: "Archivo", "Cairo", sans-serif;
+      }
+
+      .text-accent {
+        color: var(--accent) !important;
+      }
+
+      /* شريط تقدم أفقي */
+      #scrollProgress {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 3px;
+        background: var(--accent);
+        z-index: 2000;
+      }
+
+      /* عدّاد الفوليو الثابت */
+      #folioCounter {
+        position: fixed;
+        top: 50%;
+        left: 18px;
+        transform: translateY(-50%);
+        z-index: 1500;
+        writing-mode: vertical-rl;
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 0.85rem;
+        letter-spacing: 4px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        padding: 14px 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #folioCounter .current {
+        color: var(--accent);
+      }
+      #folioCounter .total {
+        color: var(--muted);
+      }
+
+      /* شاشة التحميل — خطية سويسرية */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        background: var(--ink);
+        color: #fff;
+        z-index: 3000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 18px;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      #preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .preload-mark {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 2rem;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+      }
+      .preload-mark span {
+        color: var(--accent);
+      }
+      .preload-line {
+        width: 220px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.2);
+        overflow: hidden;
+      }
+      .preload-line i {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        width: 0;
+        animation: preloadbar 1.2s var(--ease) forwards;
+      }
+      @keyframes preloadbar {
+        to {
+          width: 100%;
+        }
+      }
+
+      /* ============ الناف بار ============ */
+      .navbar {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--hairline);
+        padding: 14px 0;
+        transition: padding 0.35s var(--ease);
+      }
+      .navbar.scrolled {
+        padding: 7px 0;
+        box-shadow: 0 6px 24px rgba(20, 20, 20, 0.06);
+      }
+      .brand-mark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .brand-block {
+        width: 40px;
+        height: 40px;
+        background: var(--ink);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 1.1rem;
+      }
+      .brand-name {
+        font-family: "Archivo", "Cairo", sans-serif;
+        font-weight: 900;
+        color: var(--ink);
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+        line-height: 1.1;
+      }
+      .brand-name small {
+        display: block;
+        font-family: "Cairo", sans-serif;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: var(--accent);
+      }
+      .navbar .nav-link {
+        color: var(--ink) !important;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin: 0 12px;
+        position: relative;
+      }
+      .navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px;
+        right: 0;
+        background: var(--accent);
+        transition: width 0.3s var(--ease);
+      }
+      .navbar .nav-link:hover::after,
+      .navbar .nav-link.active::after {
+        width: 100%;
+      }
+      .btn-solid {
+        background: var(--accent);
+        color: #fff;
+        font-weight: 800;
+        padding: 11px 26px;
+        border: 2px solid var(--accent);
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s var(--ease);
+      }
+      .btn-solid:hover {
+        background: transparent;
+        color: var(--accent);
+      }
+      .btn-line {
+        background: transparent;
+        color: var(--ink);
+        font-weight: 800;
+        padding: 11px 26px;
+        border: 2px solid var(--ink);
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s var(--ease);
+      }
+      .btn-line:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .navbar-toggler {
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        color: var(--ink);
+      }
+      .navbar-toggler:focus {
+        box-shadow: none;
+      }
+      @media (max-width: 991px) {
+        .navbar-collapse {
+          background: #fff;
+          border: 1px solid var(--hairline);
+          padding: 16px;
+          margin-top: 10px;
+        }
+      }
+
+      /* ============ الهيرو المقسوم ============ */
+      .hero {
+        padding: 140px 0 70px;
+        border-bottom: 1px solid var(--hairline);
+        position: relative;
+        background: var(--surface);
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            to bottom,
+            var(--hairline) 1px,
+            transparent 1px
+          ),
+          linear-gradient(to left, var(--hairline) 1px, transparent 1px);
+        background-size: 100% 80px, 80px 100%;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .hero-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+      .hero-eyebrow::after {
+        content: "";
+        width: 46px;
+        height: 2px;
+        background: var(--accent);
+      }
+      .hero-title {
+        font-weight: 900;
+        font-size: clamp(2.5rem, 6vw, 4.6rem);
+        line-height: 1.15;
+        margin-bottom: 22px;
+      }
+      .hero-title .mark {
+        position: relative;
+        display: inline-block;
+        color: var(--accent);
+      }
+      .hero-title .mark::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 4px;
+        height: 12px;
+        background: rgba(255, 79, 0, 0.15);
+        z-index: -1;
+      }
+      .hero-lead {
+        color: var(--muted);
+        font-size: 1.08rem;
+        max-width: 520px;
+        margin-bottom: 34px;
+      }
+      .hero-video-panel {
+        position: relative;
+        border: 1px solid var(--hairline);
+        background: var(--neutral);
+      }
+      .hero-video-panel video {
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-panel-tag {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: var(--accent);
+        color: #fff;
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        padding: 8px 18px;
+      }
+      .hero-folio {
+        position: absolute;
+        top: -34px;
+        left: -16px;
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 8rem;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(20, 20, 20, 0.18);
+        pointer-events: none;
+        z-index: 1;
+      }
+      .hero-stat {
+        border-top: 2px solid var(--ink);
+        padding-top: 14px;
+      }
+      .hero-stat .num {
+        font-size: 2.2rem;
+        font-weight: 900;
+        display: block;
+        line-height: 1;
+      }
+      .hero-stat span {
+        font-size: 0.85rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      /* ============ الشريط المتحرك ============ */
+      .ticker {
+        background: var(--ink);
+        color: #fff;
+        overflow: hidden;
+        padding: 12px 0;
+      }
+      .ticker-track {
+        display: flex;
+        gap: 48px;
+        width: max-content;
+        animation: ticker 28s linear infinite;
+      }
+      .ticker span {
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 48px;
+      }
+      .ticker span i {
+        color: var(--accent);
+        font-style: normal;
+      }
+      @keyframes ticker {
+        to {
+          transform: translateX(50%);
+        }
+      }
+
+      /* ============ رأس الأقسام ============ */
+      .section {
+        position: relative;
+        padding: 90px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .section.no-border {
+        border-bottom: none;
+      }
+      .section-head {
+        margin-bottom: 56px;
+        border-top: 2px solid var(--ink);
+        padding-top: 18px;
+        position: relative;
+      }
+      .section-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+      .section-no {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        color: var(--accent);
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+      }
+      .section-label {
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .display-head {
+        font-weight: 900;
+        font-size: clamp(2rem, 4.5vw, 3.4rem);
+        line-height: 1.25;
+      }
+      .section-lead {
+        color: var(--muted);
+        max-width: 640px;
+        margin-top: 14px;
+      }
+      .ghost-num {
+        position: absolute;
+        top: -50px;
+        left: 0;
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 13rem;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(20, 20, 20, 0.07);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ============ بيان الشيف ============ */
+      .manifesto {
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.9;
+        border-right: 4px solid var(--accent);
+        padding-right: 24px;
+        margin-bottom: 34px;
+      }
+      .manifesto em {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .fact-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border: 1px solid var(--hairline);
+      }
+      .fact-cell {
+        padding: 20px 22px;
+        border: 1px solid var(--hairline);
+      }
+      .fact-cell .num {
+        font-size: 2.4rem;
+        font-weight: 900;
+        display: block;
+        line-height: 1;
+        color: var(--accent);
+      }
+      .fact-cell p {
+        margin: 8px 0 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+      .about-media {
+        position: relative;
+        border: 1px solid var(--hairline);
+      }
+      .about-media img {
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+      }
+      .about-media .caption {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        background: rgba(255, 255, 255, 0.92);
+        border-top: 1px solid var(--hairline);
+        padding: 10px 18px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+      }
+      .about-media .caption span {
+        font-family: "Archivo", sans-serif;
+        color: var(--muted);
+        letter-spacing: 2px;
+        font-size: 0.7rem;
+      }
+
+      /* ============ التقنيات ============ */
+      .technique-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--hairline);
+        transition: background 0.3s ease, padding 0.3s var(--ease);
+      }
+      .technique-row:first-of-type {
+        border-top: 1px solid var(--hairline);
+      }
+      .technique-row:hover {
+        background: var(--neutral);
+        padding-right: 16px;
+      }
+      .tech-no {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 1.4rem;
+        color: var(--accent);
+        min-width: 54px;
+      }
+      .tech-name {
+        flex: 1;
+        font-weight: 900;
+        font-size: 1.15rem;
+      }
+      .tech-en {
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .tech-desc {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0;
+        max-width: 340px;
+        text-align: left;
+      }
+      @media (max-width: 767px) {
+        .technique-row {
+          flex-wrap: wrap;
+        }
+        .tech-desc {
+          max-width: 100%;
+          text-align: right;
+          width: 100%;
+        }
+      }
+
+      /* ============ الأطباق ============ */
+      .dish-card {
+        position: relative;
+        border: 1px solid var(--hairline);
+        background: var(--surface);
+        transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .dish-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 50px rgba(20, 20, 20, 0.1);
+      }
+      .dish-media {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+      }
+      .dish-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s var(--ease);
+      }
+      .dish-card:hover .dish-media img {
+        transform: scale(1.06);
+      }
+      .dish-folio {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: var(--ink);
+        color: #fff;
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 0.75rem;
+        padding: 5px 12px;
+        letter-spacing: 1px;
+      }
+      .dish-folio.hot {
+        background: var(--accent);
+      }
+      .dish-body {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .dish-cat {
+        font-family: "Archivo", sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .dish-body h4 {
+        font-weight: 900;
+        font-size: 1.15rem;
+      }
+      .dish-body p {
+        color: var(--muted);
+        font-size: 0.88rem;
+        flex: 1;
+      }
+      .dish-link {
+        border-top: 1px solid var(--hairline);
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+      .dish-link i {
+        transition: transform 0.3s var(--ease);
+      }
+      .dish-card:hover .dish-link i {
+        transform: translateX(-6px);
+      }
+      .dish-link:hover {
+        color: var(--accent);
+      }
+
+      /* ============ الاعتمادات ============ */
+      .accreditation {
+        background: var(--neutral);
+      }
+      .cert-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--hairline);
+        border: 1px solid var(--hairline);
+      }
+      .cert-cell {
+        background: var(--surface);
+        padding: 30px 20px;
+        text-align: center;
+        text-decoration: none;
+        transition: background 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .cert-cell:hover {
+        background: var(--ink);
+      }
+      .cert-cell .mark {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+        color: var(--ink);
+        text-transform: uppercase;
+        line-height: 1.3;
+      }
+      .cert-cell:hover .mark {
+        color: #fff;
+      }
+      .cert-cell .tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .cert-cell:hover .tag {
+        color: var(--accent);
+      }
+      .cert-cell i {
+        color: var(--accent);
+        opacity: 0;
+        transform: translateY(6px);
+        transition: all 0.3s var(--ease);
+      }
+      .cert-cell:hover i {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (max-width: 767px) {
+        .cert-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* ============ فيديو التقديم ============ */
+      .video-master {
+        position: relative;
+        border: 1px solid var(--hairline);
+        background: var(--ink);
+      }
+      .video-master video {
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+        display: block;
+      }
+      .video-caption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 20px;
+        color: #fff;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .video-caption span {
+        font-family: "Archivo", sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+      }
+      .video-caption strong {
+        font-size: 0.95rem;
+      }
+      .video-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: none;
+        color: #fff;
+        font-size: 1.5rem;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: transform 0.35s var(--ease), background 0.3s;
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.15);
+      }
+      .video-play:hover {
+        transform: translate(-50%, -50%) scale(1.12);
+        background: var(--ink);
+      }
+      .video-master.play .video-play {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* ============ المنهجية ============ */
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--hairline);
+        border: 1px solid var(--hairline);
+      }
+      .process-cell {
+        background: var(--surface);
+        padding: 34px 24px;
+        position: relative;
+      }
+      .process-cell .big {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 3.4rem;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--accent);
+        display: block;
+        margin-bottom: 18px;
+      }
+      .process-cell h5 {
+        font-weight: 900;
+      }
+      .process-cell p {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin: 0;
+      }
+      @media (max-width: 991px) {
+        .process-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* ============ القائمة ============ */
+      .menu-tab {
+        background: transparent;
+        border: 2px solid var(--hairline);
+        color: var(--ink);
+        font-weight: 800;
+        padding: 10px 26px;
+        transition: all 0.3s var(--ease);
+      }
+      .menu-tab:hover {
+        border-color: var(--ink);
+      }
+      .menu-tab.active {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      .menu-pane {
+        display: none;
+      }
+      .menu-pane.active {
+        display: block;
+      }
+      .menu-line {
+        display: flex;
+        align-items: baseline;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .menu-name {
+        font-weight: 800;
+        font-size: 1.08rem;
+      }
+      .menu-desc {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 2px;
+      }
+      .menu-dots {
+        flex: 1;
+        border-bottom: 2px dotted rgba(20, 20, 20, 0.25);
+        margin: 0 14px;
+        transform: translateY(-6px);
+      }
+      .menu-price {
+        font-family: "Archivo", "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: 1.1rem;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      /* ============ الصحافة ============ */
+      .press-item {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 0;
+        border: 1px solid var(--hairline);
+        margin-bottom: 18px;
+        text-decoration: none;
+        color: var(--ink);
+        transition: box-shadow 0.3s var(--ease);
+      }
+      .press-item:hover {
+        box-shadow: 0 16px 40px rgba(20, 20, 20, 0.08);
+        color: var(--ink);
+      }
+      .press-img {
+        height: 190px;
+        overflow: hidden;
+      }
+      .press-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .press-body {
+        padding: 24px 28px;
+        border-right: 1px solid var(--hairline);
+      }
+      .press-body .meta {
+        display: flex;
+        gap: 16px;
+        font-family: "Archivo", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+      .press-body .meta .accent {
+        color: var(--accent);
+      }
+      .press-body h4 {
+        font-weight: 900;
+        font-size: 1.2rem;
+      }
+      .press-body p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+      .press-body .more {
+        font-weight: 800;
+        color: var(--accent);
+      }
+      @media (max-width: 767px) {
+        .press-item {
+          grid-template-columns: 1fr;
+        }
+        .press-body {
+          border-right: none;
+          border-top: 1px solid var(--hairline);
+        }
+      }
+
+      /* ============ الخدمات ============ */
+      .service-row {
+        display: grid;
+        grid-template-columns: 80px 1fr auto;
+        gap: 24px;
+        align-items: center;
+        padding: 26px 0;
+        border-bottom: 1px solid var(--hairline);
+        transition: background 0.3s ease;
+      }
+      .service-row:first-of-type {
+        border-top: 1px solid var(--hairline);
+      }
+      .service-row:hover {
+        background: var(--neutral);
+      }
+      .service-no {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 1.5rem;
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent);
+      }
+      .service-info h4 {
+        font-weight: 900;
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+      }
+      .service-info p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+      .service-cta {
+        border: 2px solid var(--ink);
+        padding: 9px 22px;
+        font-weight: 800;
+        color: var(--ink);
+        text-decoration: none;
+        transition: all 0.3s var(--ease);
+        white-space: nowrap;
+      }
+      .service-cta:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      @media (max-width: 767px) {
+        .service-row {
+          grid-template-columns: 60px 1fr;
+        }
+        .service-cta {
+          grid-column: 1 / -1;
+          text-align: center;
+        }
+      }
+
+      /* ============ الحجز ============ */
+      .booking {
+        background: var(--neutral);
+      }
+      .form-line {
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid var(--ink);
+        border-radius: 0;
+        padding: 10px 2px;
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .form-line:focus {
+        box-shadow: none;
+        border-color: var(--accent);
+        background: transparent;
+      }
+      .form-line::placeholder {
+        color: #9a9a9a;
+        font-weight: 500;
+      }
+      select.form-line {
+        background-color: transparent;
+      }
+      .form-label {
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+      .info-strip {
+        border: 1px solid var(--hairline);
+        background: var(--surface);
+      }
+      .info-cell {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .info-cell:last-child {
+        border-bottom: none;
+      }
+      .info-cell .ic {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--ink);
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
+      }
+      .info-cell strong {
+        display: block;
+        font-size: 0.9rem;
+      }
+      .info-cell p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        direction: ltr;
+        text-align: right;
+      }
+
+      /* ============ الفوتر ============ */
+      footer {
+        background: var(--ink);
+        color: #fff;
+        padding: 70px 0 0;
+      }
+      .footer-title {
+        font-family: "Archivo", "Cairo", sans-serif;
+        font-weight: 800;
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      .footer-link {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 0.92rem;
+        transition: color 0.3s, padding-right 0.3s;
+      }
+      .footer-link:hover {
+        color: var(--accent);
+        padding-right: 8px;
+      }
+      .footer-note {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.9rem;
+      }
+      .footer-social a {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        display: inline-grid;
+        place-items: center;
+        color: #fff;
+        margin-left: 8px;
+        transition: all 0.3s var(--ease);
+      }
+      .footer-social a:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        transform: translateY(-3px);
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        margin-top: 50px;
+      }
+      .footer-bottom p {
+        margin: 0;
+        padding: 18px 0;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+      }
+
+      /* ============ عناصر عائمة ============ */
+      #backToTop {
+        position: fixed;
+        bottom: 24px;
+        left: 20px;
+        width: 46px;
+        height: 46px;
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        font-size: 0.95rem;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(14px);
+        transition: all 0.35s var(--ease);
+      }
+      #backToTop.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      #backToTop:hover {
+        background: var(--accent);
+      }
+      #whatsappFloat {
+        position: fixed;
+        bottom: 24px;
+        right: 20px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: 1.5rem;
+        display: grid;
+        place-items: center;
+        z-index: 1000;
+        box-shadow: 0 10px 26px rgba(255, 79, 0, 0.35);
+        transition: transform 0.35s var(--ease);
+      }
+      #whatsappFloat:hover {
+        transform: scale(1.12) rotate(8deg);
+      }
+
+      @media (max-width: 991px) {
+        .hero-folio {
+          font-size: 5rem;
+        }
+        .ghost-num {
+          font-size: 8rem;
+        }
+        #folioCounter {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="scrollProgress"></div>
+    <div id="folioCounter">
+      <span class="current" id="folioCurrent">01</span>
+      <span>/</span>
+      <span class="total">12</span>
+    </div>
+
+    <div id="preloader">
+      <div class="preload-mark">Chef <span>[اسمك]</span></div>
+      <div class="preload-line"><i></i></div>
+    </div>
+
+    <!-- الناف بار -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="brand-mark" href="#home">
+          <div class="brand-block">C.</div>
+          <div class="brand-name">
+            CHEF
+            <small>SIGNATURE CULINARY ARTS</small>
+          </div>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-label="فتح القائمة"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">الرئيسية</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#manifesto">بيان الشيف</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#techniques">التقنيات</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#dishes">أطباقي</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#menu">القائمة</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#booking">حجز</a>
+            </li>
+          </ul>
+          <a
+            href="https://wa.me/2XXXXXXXXXX"
+            target="_blank"
+            rel="noopener"
+            class="btn-solid"
+          >
+            <i class="fab fa-whatsapp me-1"></i> واتساب
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============ 01 الهيرو ============ -->
+    <header class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="hero-eyebrow" data-aos="fade-left">
+              خبير فنون الطهي الحديثة
+            </div>
+            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+              تذوّق الفنّ
+              <span class="mark">في كل قطعة</span>
+            </h1>
+            <p class="hero-lead" data-aos="fade-up" data-aos-delay="200">
+              تجربة طعام تتجاوز المذاق لتروي قصة إبداع وشغف — ندمج النكهات
+              الشرقية بتقنيات فرنسية حديثة، في كل طبق نصنعه خصيصاً لك.
+            </p>
+            <div class="d-flex gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="300">
+              <a href="#dishes" class="btn-solid">
+                استكشف القائمة <i class="fas fa-arrow-left ms-2"></i>
+              </a>
+              <a href="#booking" class="btn-line">احجز جلسة خاصة</a>
+            </div>
+
+            <div class="row g-4 mt-4" data-aos="fade-up" data-aos-delay="400">
+              <div class="col-4">
+                <div class="hero-stat">
+                  <span class="num">15+</span>
+                  <span>عاماً من الخبرة</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-stat">
+                  <span class="num">500+</span>
+                  <span>مناسبة خاصة</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-stat">
+                  <span class="num">40+</span>
+                  <span>ورشة تدريبية</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-video-panel" data-aos="zoom-in" data-aos-delay="200">
+              <span class="hero-folio num">01</span>
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                poster="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80"
+              >
+                <source
+                  src="https://cdn.pixabay.com/video/2023/08/08/175152-852857786_large.mp4"
+                  type="video/mp4"
+                />
+              </video>
+              <div class="hero-panel-tag num">FILM 01 — LIVE COOKING</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- الشريط المتحرك -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>SOUS VIDE <i>✦</i></span>
+        <span>GRILLING <i>✦</i></span>
+        <span>PLATING <i>✦</i></span>
+        <span>SAUCE ART <i>✦</i></span>
+        <span>SUSTAINABLE SOURCING <i>✦</i></span>
+        <span>FERMENTATION <i>✦</i></span>
+        <span>MOLECULAR <i>✦</i></span>
+        <span>SOUS VIDE <i>✦</i></span>
+        <span>GRILLING <i>✦</i></span>
+        <span>PLATING <i>✦</i></span>
+        <span>SAUCE ART <i>✦</i></span>
+        <span>SUSTAINABLE SOURCING <i>✦</i></span>
+        <span>FERMENTATION <i>✦</i></span>
+        <span>MOLECULAR <i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- ============ 02 بيان الشيف ============ -->
+    <section class="section" id="manifesto">
+      <span class="ghost-num num">02</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">02</span>
+            <span class="section-label">الشيف — البيان</span>
+          </div>
+          <h2 class="display-head">
+            كل طبق يبدأ بسؤال:<br />كيف نصنع ذاكرة؟
+          </h2>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-6" data-aos="fade-left">
+            <p class="manifesto">
+              فلسفتي بسيطة: «الطعام ليس وقوداً، بل لغة».
+              <em>بدأت رحلتي</em> من مطبخ المنزل، وتدرّبت على أيدي طهاة كبار،
+              ثم قُدت أقسام الطهي في فنادق الخمس نجوم. ما أتقنه اليوم هو فن
+              الموازنة — بين النكهة، والقوام، والتوقيت.
+            </p>
+            <p class="text-secondary">
+              أعتمد في كل عمل على مكونات موسمية من مزارع محلية، وتقنيات حديثة
+              تحفظ جوهر المادة الخام. النتيجة؟ أطباق بسيطة في شكلها، عميقة في
+              طعمها.
+            </p>
+            <div class="fact-row mt-4">
+              <div class="fact-cell">
+                <span class="num">15+</span>
+                <p>عاماً داخل المطابخ الاحترافية</p>
+              </div>
+              <div class="fact-cell">
+                <span class="num">05</span>
+                <p>فنادق خمس نجوم قُدت فرقها</p>
+              </div>
+              <div class="fact-cell">
+                <span class="num">12</span>
+                <p>جائزة وتكريم محلي وعالمي</p>
+              </div>
+              <div class="fact-cell">
+                <span class="num">03</span>
+                <p>لغات يتحدث بها المطبخ</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="about-media">
+              <img
+                src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&w=900&q=80"
+                alt="الشيف أثناء تزيين طبق"
+              />
+              <div class="caption">
+                <span>تزيين طبق — مطبخ الاستوديو</span>
+                <span class="num">FIG. 02</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 التقنيات ============ -->
+    <section class="section" id="techniques" style="background: var(--neutral)">
+      <span class="ghost-num num">03</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">03</span>
+            <span class="section-label">المنهجية التقنية</span>
+          </div>
+          <h2 class="display-head">تقنيات نحترفها بدقة</h2>
+        </div>
+
+        <div data-aos="fade-up">
+          <div class="technique-row">
+            <span class="tech-no num">01</span>
+            <div class="tech-name">الطبخ بتقنية السو-فيد</div>
+            <span class="tech-en num">SOUS VIDE</span>
+            <p class="tech-desc">طهي مضبوط الحرارة يحافظ على طراوة اللحم وعصارته.</p>
+          </div>
+          <div class="technique-row">
+            <span class="tech-no num">02</span>
+            <div class="tech-name">الشوي على الجمر</div>
+            <span class="tech-en num">GRILLING</span>
+            <p class="tech-desc">نكهة دخان حقيقية بدرجات حرارة مدروسة لكل قطعة.</p>
+          </div>
+          <div class="technique-row">
+            <span class="tech-no num">03</span>
+            <div class="tech-name">فن التقديم</div>
+            <span class="tech-en num">PLATING</span>
+            <p class="tech-desc">توازن بصري يحوّل الطبق إلى لوحة قبل أن يكون وجبة.</p>
+          </div>
+          <div class="technique-row">
+            <span class="tech-no num">04</span>
+            <div class="tech-name">فن الصلصات</div>
+            <span class="tech-en num">SAUCE ART</span>
+            <p class="tech-desc">صلصات أصلية تُبنى من مرق محضّر داخلياً يومياً.</p>
+          </div>
+          <div class="technique-row">
+            <span class="tech-no num">05</span>
+            <div class="tech-name">التخمير المنزلي</div>
+            <span class="tech-en num">FERMENTATION</span>
+            <p class="tech-desc">نكهات عميقة ومخزونات طبيعية تُصنع داخل استوديو الشيف.</p>
+          </div>
+          <div class="technique-row">
+            <span class="tech-no num">06</span>
+            <div class="tech-name">المكونات المستدامة</div>
+            <span class="tech-en num">SOURCING</span>
+            <p class="tech-desc">موردون موثوقون ومكونات موسمية تُنتقى أسبوعياً.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 الأطباق المميزة ============ -->
+    <section class="section" id="dishes">
+      <span class="ghost-num num">04</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">04</span>
+            <span class="section-label">التوقيع</span>
+          </div>
+          <h2 class="display-head">أطباق تحمل توقيعي</h2>
+          <p class="section-lead">
+            اختيارات ثابتة في قائمتي — أطباق تعرّف الضيف على فلسفتي في أول
+            قضمة.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="dish-card">
+              <div class="dish-media">
+                <span class="dish-folio num hot">الأكثر طلباً</span>
+                <img
+                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                  alt="تومهاوك مشوي"
+                />
+              </div>
+              <div class="dish-body">
+                <span class="dish-cat num">D.01 — MAIN</span>
+                <h4>تومهاوك بالذهب</h4>
+                <p>
+                  شريحة لحم فاخرة تُشوى ببطء وتُقدم مع زبدة الترفل الأسود
+                  والأعشاب البرية.
+                </p>
+                <a href="#booking" class="dish-link">
+                  اطلب هذا الطبق <i class="fas fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="dish-card">
+              <div class="dish-media">
+                <span class="dish-folio num">D.02</span>
+                <img
+                  src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+                  alt="سلمون مشوي"
+                />
+              </div>
+              <div class="dish-body">
+                <span class="dish-cat num">D.02 — SEAFOOD</span>
+                <h4>سلمون المحيط الهادئ</h4>
+                <p>
+                  سلمون طازج بصوص الليمون والزعفران، يقدم على فراش من الهليون
+                  المقرمش.
+                </p>
+                <a href="#booking" class="dish-link">
+                  اطلب هذا الطبق <i class="fas fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="dish-card">
+              <div class="dish-media">
+                <span class="dish-folio num">D.03</span>
+                <img
+                  src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+                  alt="حلوى شوكولاتة"
+                />
+              </div>
+              <div class="dish-body">
+                <span class="dish-cat num">D.03 — DESSERT</span>
+                <h4>انفجار الشوكولاتة</h4>
+                <p>
+                  كيكة الشوكولاتة البلجيكية بقلب ذائب، تقدم مع آيس كريم الفانيليا
+                  الطبيعية.
+                </p>
+                <a href="#booking" class="dish-link">
+                  اطلب هذا الطبق <i class="fas fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="dish-card">
+              <div class="dish-media">
+                <span class="dish-folio num">D.04</span>
+                <img
+                  src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+                  alt="بيتزا إيطالية"
+                />
+              </div>
+              <div class="dish-body">
+                <span class="dish-cat num">D.04 — ITALIAN</span>
+                <h4>بيتزا نابولي</h4>
+                <p>
+                  عجينة تخمير 48 ساعة، طماطم سان مارزانو وجبن الموزاريلا الطازج.
+                </p>
+                <a href="#booking" class="dish-link">
+                  اطلب هذا الطبق <i class="fas fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="dish-card">
+              <div class="dish-media">
+                <span class="dish-folio num">D.05</span>
+                <img
+                  src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80"
+                  alt="مأكولات بحرية"
+                />
+              </div>
+              <div class="dish-body">
+                <span class="dish-cat num">D.05 — SEAFOOD</span>
+                <h4>صحن ثروة البحر</h4>
+                <p>
+                  جمبري وسكالوب وكاليماري بزيت الثوم والأعشاب الإيطالية.
+                </p>
+                <a href="#booking" class="dish-link">
+                  اطلب هذا الطبق <i class="fas fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="dish-card">
+              <div class="dish-media">
+                <span class="dish-folio num">D.06</span>
+                <img
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                  alt="برجر فاخر"
+                />
+              </div>
+              <div class="dish-body">
+                <span class="dish-cat num">D.06 — MAIN</span>
+                <h4>برجر الترفل</h4>
+                <p>
+                  شريحة أنجوس مشوية مع جبنة ذائبة وصوص الترفل الأسود.
+                </p>
+                <a href="#booking" class="dish-link">
+                  اطلب هذا الطبق <i class="fas fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 الاعتمادات ============ -->
+    <section class="section accreditation" id="accreditation">
+      <span class="ghost-num num">05</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">05</span>
+            <span class="section-label">اعترافات وشهادات</span>
+          </div>
+          <h2 class="display-head">اعتماد عالمي، التزام محلي</h2>
+        </div>
+
+        <div class="cert-strip" data-aos="fade-up">
+          <a
+            href="https://www.worldchefs.org"
+            target="_blank"
+            rel="noopener"
+            class="cert-cell"
+          >
+            <span class="mark num">WORLDCHEFS</span>
+            <span class="tag">الرابطة العالمية للطهاة</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+          <a
+            href="https://www.lecordonbleu.edu"
+            target="_blank"
+            rel="noopener"
+            class="cert-cell"
+          >
+            <span class="mark num">LE CORDON BLEU</span>
+            <span class="tag">المدرسة الفرنسية لفنون الطهي</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+          <a
+            href="https://www.jamesbeard.org"
+            target="_blank"
+            rel="noopener"
+            class="cert-cell"
+          >
+            <span class="mark num">JAMES BEARD</span>
+            <span class="tag">مؤسسة الطهي الأمريكية</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+          <a
+            href="https://www.michelin-guide.com"
+            target="_blank"
+            rel="noopener"
+            class="cert-cell"
+          >
+            <span class="mark num">MICHELIN GUIDE</span>
+            <span class="tag">دليل المطاعم العالمي</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 فن التقديم ============ -->
+    <section class="section" id="craft">
+      <span class="ghost-num num">06</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">06</span>
+            <span class="section-label">فن التقديم</span>
+          </div>
+          <h2 class="display-head">لمحة من المطبخ الحي</h2>
+          <p class="section-lead">
+            شاهد كيف يتحول المكون الخام إلى عمل فني — من التحضير إلى اللمسة
+            الأخيرة.
+          </p>
+        </div>
+
+        <div class="video-master" id="videoMaster" data-aos="zoom-in">
+          <video
+            id="craftVideo"
+            preload="metadata"
+            poster="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1200&q=80"
+            controls
+          >
+            <source
+              src="https://cdn.pixabay.com/video/2022/08/17/128186-740906939_large.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <button class="video-play" id="craftPlayBtn" aria-label="تشغيل الفيديو">
+            <i class="fas fa-play"></i>
+          </button>
+          <div class="video-caption">
+            <strong>تحضير طبق التوقيع — خطوة بخطوة</strong>
+            <span class="num">FILM 02 — KITCHEN DOCUMENTARY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 المنهجية ============ -->
+    <section class="section" id="process" style="background: var(--neutral)">
+      <span class="ghost-num num">07</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">07</span>
+            <span class="section-label">منهجية العمل</span>
+          </div>
+          <h2 class="display-head">من الفكرة إلى المائدة</h2>
+        </div>
+
+        <div class="process-grid" data-aos="fade-up">
+          <div class="process-cell">
+            <span class="big num">01</span>
+            <h5>الاستشارة</h5>
+            <p>نلتقي لفهم مناسبتك، ذوقك، وأي قيود غذائية للضيوف.</p>
+          </div>
+          <div class="process-cell">
+            <span class="big num">02</span>
+            <h5>تصميم القائمة</h5>
+            <p>نقترح قائمة مخصصة مع توقيت تحضير ومراحل التقديم.</p>
+          </div>
+          <div class="process-cell">
+            <span class="big num">03</span>
+            <h5>تجهيز المكونات</h5>
+            <p>مشتريات طازجة من موردين موثوقين قبل الموعد بيوم.</p>
+          </div>
+          <div class="process-cell">
+            <span class="big num">04</span>
+            <h5>العرض والتقديم</h5>
+            <p>نحضر في مكانك ونقدم أطباقاً بدرجة حرارة مثالية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 القائمة ============ -->
+    <section class="section" id="menu">
+      <span class="ghost-num num">08</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">08</span>
+            <span class="section-label">قائمة اليوم</span>
+          </div>
+          <h2 class="display-head">القائمة الموسمية</h2>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mb-4" data-aos="fade-up">
+          <button class="menu-tab active" data-tab="appetizers">مقبلات</button>
+          <button class="menu-tab" data-tab="mains">أطباق رئيسية</button>
+          <button class="menu-tab" data-tab="desserts">حلويات</button>
+          <button class="menu-tab" data-tab="drinks">مشروبات</button>
+        </div>
+
+        <div class="menu-pane active" id="appetizers" data-aos="fade-up">
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">شوربة الكراث بالأعشاب</div>
+              <div class="menu-desc">كراث محمص مع رقائق بطاطس مقرمشة</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">40</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">سلطة البحر الأبيض المتوسط</div>
+              <div class="menu-desc">فيتا، رمان، وخل بلسميك</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">35</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">كرات اللحم المشوية</div>
+              <div class="menu-desc">لحم ضأن بالأعشاب مع زبادي الثوم</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">55</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">تشكيلة السوشي المميزة</div>
+              <div class="menu-desc">ثماني قطع بأرز حار وسمك طازج</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">85</span>
+          </div>
+        </div>
+
+        <div class="menu-pane" id="mains" data-aos="fade-up">
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">تومهاوك بالذهب</div>
+              <div class="menu-desc">زبدة الترفل الأسود والأعشاب البرية</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">320</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">سلمون المحيط الهادئ</div>
+              <div class="menu-desc">صوص الليمون والزعفران مع الهليون</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">150</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">برجر الترفل</div>
+              <div class="menu-desc">أنجوس مع جبنة ذائبة</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">90</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">ريجيتوني الكلاسيكية</div>
+              <div class="menu-desc">صلصة طماطم وريحان وبارميزان</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">75</span>
+          </div>
+        </div>
+
+        <div class="menu-pane" id="desserts" data-aos="fade-up">
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">انفجار الشوكولاتة</div>
+              <div class="menu-desc">كيكة بلجيكية بقلب ذائب</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">55</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">بلاتيه التقديم الفاخر</div>
+              <div class="menu-desc">حلويات فرنسية مصغّرة</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">65</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">تارت الفواكه الموسمية</div>
+              <div class="menu-desc">عجينة هشة وكريمة اللوز</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">50</span>
+          </div>
+        </div>
+
+        <div class="menu-pane" id="drinks" data-aos="fade-up">
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">لاتيه الكراميل المملح</div>
+              <div class="menu-desc">إسبريسو مزدوج وحليب مبخّر</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">28</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">عصير المانجو والليمون</div>
+              <div class="menu-desc">مانجو طازج مع نعناع</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">25</span>
+          </div>
+          <div class="menu-line">
+            <div>
+              <div class="menu-name">شاي الكرك الفاخر</div>
+              <div class="menu-desc">هيل وزنجبيل وحليب مكثف</div>
+            </div>
+            <span class="menu-dots"></span>
+            <span class="menu-price num">20</span>
+          </div>
+        </div>
+
+        <p class="text-secondary small mt-4 mb-0">
+          * الأسعار بالريال السعودي وتشمل الضريبة. تتغير القائمة حسب توفر
+          المكونات الموسمية.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 09 الصحافة ============ -->
+    <section class="section" id="press" style="background: var(--neutral)">
+      <span class="ghost-num num">09</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">09</span>
+            <span class="section-label">الصحافة والتغطيات</span>
+          </div>
+          <h2 class="display-head">مقتطفات من التغطيات</h2>
+        </div>
+
+        <div class="press-item" data-aos="fade-up">
+          <div class="press-img">
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80"
+              alt="قاعة عشاء فاخرة"
+            />
+          </div>
+          <div class="press-body">
+            <div class="meta">
+              <span class="accent num">مجلة الذوق — 2026</span>
+              <span class="num">التغطية</span>
+            </div>
+            <h4>«مائدة عربية تلتقي بالتقنيات الفرنسية»</h4>
+            <p>
+              قصة العشاء الخاص الذي أقامه الشيف لمديري فنادق الخمس نجوم في
+              الرياض، وكيف مزج التوابل الشرقية بطرق الطهي الحديثة.
+            </p>
+            <span class="more">اقرأ التغطية <i class="fas fa-arrow-left ms-1"></i></span>
+          </div>
+        </div>
+
+        <div class="press-item" data-aos="fade-up">
+          <div class="press-img">
+            <img
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80"
+              alt="مائدة طعام"
+            />
+          </div>
+          <div class="press-body">
+            <div class="meta">
+              <span class="accent num">فود تريب — بودكاست</span>
+              <span class="num">الحلقة 42</span>
+            </div>
+            <h4>«حوار عن فلسفة الطعام وفن التقديم»</h4>
+            <p>
+              حلقة كاملة عن رحلة الشيف من مطبخ المنزل إلى استوديو الطهي،
+              وأسرار بناء قائمة ناجحة للمطاعم.
+            </p>
+            <span class="more">استمع للحلقة <i class="fas fa-arrow-left ms-1"></i></span>
+          </div>
+        </div>
+
+        <div class="press-item" data-aos="fade-up">
+          <div class="press-img">
+            <img
+              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80"
+              alt="أدوات المطبخ"
+            />
+          </div>
+          <div class="press-body">
+            <div class="meta">
+              <span class="accent num">نشرة الطهاة</span>
+              <span class="num">التقرير السنوي</span>
+            </div>
+            <h4>«ورش عمل طهي: تعليم الجيل القادم»</h4>
+            <p>
+              تقرير مصوّر عن الورشة السنوية التي يديرها الشيف لتدريب الطهاة
+              الشباب على تقنيات السو-فيد والتقديم.
+            </p>
+            <span class="more">اقرأ التقرير <i class="fas fa-arrow-left ms-1"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10 الخدمات ============ -->
+    <section class="section" id="services">
+      <span class="ghost-num num">10</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">10</span>
+            <span class="section-label">الخدمات</span>
+          </div>
+          <h2 class="display-head">كيف نعمل معك</h2>
+        </div>
+
+        <div data-aos="fade-up">
+          <div class="service-row">
+            <span class="service-no num">01</span>
+            <div class="service-info">
+              <h4>شيف خاص</h4>
+              <p>ولائم خاصة في منزلك أو مقر عملك — من التسوق حتى التقديم.</p>
+            </div>
+            <a href="#booking" class="service-cta">احجز جلسة</a>
+          </div>
+          <div class="service-row">
+            <span class="service-no num">02</span>
+            <div class="service-info">
+              <h4>تطوير قوائم الطعام</h4>
+              <p>ابتكار أطباق موسمية وحساب التكلفة وتدريب طاقم المطبخ.</p>
+            </div>
+            <a href="#booking" class="service-cta">اطلب استشارة</a>
+          </div>
+          <div class="service-row">
+            <span class="service-no num">03</span>
+            <div class="service-info">
+              <h4>ورش عمل الطهي</h4>
+              <p>تدريب عملي للمبتدئين والمحترفين على التقنيات الحديثة.</p>
+            </div>
+            <a href="#booking" class="service-cta">سجّل بالورشة</a>
+          </div>
+          <div class="service-row">
+            <span class="service-no num">04</span>
+            <div class="service-info">
+              <h4>فعاليات الشركات</h4>
+              <p>تجارب طعام لمؤتمرات وافتتاحيات وإفطارات جماعية.</p>
+            </div>
+            <a href="#booking" class="service-cta">جهّز فعاليتك</a>
+          </div>
+          <div class="service-row">
+            <span class="service-no num">05</span>
+            <div class="service-info">
+              <h4>مناسبات خاصة</h4>
+              <p>أعراس وخطوبات وأعياد ميلاد — قوائم مخصصة بطاولة حلويات.</p>
+            </div>
+            <a href="#booking" class="service-cta">خطط لمناسبتك</a>
+          </div>
+          <div class="service-row">
+            <span class="service-no num">06</span>
+            <div class="service-info">
+              <h4>صناعة محتوى غذائي</h4>
+              <p>تصوير وصفات احترافية للعلامات التجارية والسوشيال ميديا.</p>
+            </div>
+            <a href="#booking" class="service-cta">اطلب التصوير</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 الحجز ============ -->
+    <section class="section booking" id="booking">
+      <span class="ghost-num num">11</span>
+      <div class="container">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-meta">
+            <span class="section-no num">11</span>
+            <span class="section-label">الحجز</span>
+          </div>
+          <h2 class="display-head">احجز جلستك الخاصة</h2>
+          <p class="section-lead">
+            املأ النموذج وسيتم الرد عليك خلال 24 ساعة لتجهيز تفاصيل تجربتك.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5" data-aos="fade-left">
+            <div class="info-strip">
+              <div class="info-cell">
+                <div class="ic"><i class="fas fa-location-dot"></i></div>
+                <div>
+                  <strong>استوديو الطهي</strong>
+                  <p>الرياض، حي الملقا</p>
+                </div>
+              </div>
+              <div class="info-cell">
+                <div class="ic"><i class="fas fa-phone"></i></div>
+                <div>
+                  <strong>الهاتف / واتساب</strong>
+                  <p>+966 50 000 0000</p>
+                </div>
+              </div>
+              <div class="info-cell">
+                <div class="ic"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <strong>البريد الإلكتروني</strong>
+                  <p>booking@chef-name.com</p>
+                </div>
+              </div>
+              <div class="info-cell">
+                <div class="ic"><i class="fas fa-clock"></i></div>
+                <div>
+                  <strong>ساعات الحجوزات</strong>
+                  <p>السبت - الخميس · 4م - 11م</p>
+                </div>
+              </div>
+              <div class="info-cell" style="flex-direction: column; align-items: stretch">
+                <iframe
+                  src="https://www.google.com/maps?q=Riyadh&output=embed"
+                  width="100%"
+                  height="220"
+                  style="border: 0; filter: grayscale(1) contrast(1.05)"
+                  loading="lazy"
+                  allowfullscreen
+                  title="موقع الاستوديو على الخريطة"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7" data-aos="fade-right">
+            <form class="row g-4" id="bookingForm">
+              <div class="col-md-6">
+                <label class="form-label">الاسم الكريم *</label>
+                <input type="text" class="form-control form-line" placeholder="اكتب اسمك" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">رقم الجوال *</label>
+                <input type="tel" class="form-control form-line" placeholder="05xxxxxxxx" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-control form-line" placeholder="example@email.com" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">نوع الخدمة *</label>
+                <select class="form-select form-line" required>
+                  <option value="" selected>اختر الخدمة</option>
+                  <option value="private">شيف خاص</option>
+                  <option value="consulting">تطوير قوائم</option>
+                  <option value="workshop">ورشة عمل</option>
+                  <option value="event">فعالية شركة</option>
+                  <option value="content">تصوير محتوى</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">التاريخ المفضل</label>
+                <input type="date" class="form-control form-line" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">عدد الضيوف</label>
+                <input type="number" class="form-control form-line" min="1" placeholder="مثال: 10" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">تفاصيل إضافية</label>
+                <textarea
+                  class="form-control form-line"
+                  rows="3"
+                  placeholder="مناسبتك، الحساسية الغذائية، أو أي متطلبات خاصة..."
+                ></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-solid w-100">
+                  إرسال طلب الحجز <i class="fas fa-paper-plane ms-2"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12 الفوتر ============ -->
+    <footer>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="brand-block">C.</div>
+              <div>
+                <div class="brand-name" style="color: #fff">
+                  CHEF
+                  <small style="color: var(--accent)">SIGNATURE CULINARY ARTS</small>
+                </div>
+              </div>
+            </div>
+            <p class="footer-note">
+              خبير طهي معتمد دولياً، متخصص في دمج النكهات الشرقية بالتقنيات
+              الفرنسية الحديثة. نسعى دائماً للكمال في كل تفصيلة.
+            </p>
+            <div class="footer-social mt-4">
+              <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+              <a href="#" aria-label="سناب شات"><i class="fab fa-snapchat"></i></a>
+              <a href="#" aria-label="لينكد إن"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5 class="footer-title">التنقل</h5>
+            <a href="#home" class="footer-link">الرئيسية</a>
+            <a href="#manifesto" class="footer-link">بيان الشيف</a>
+            <a href="#techniques" class="footer-link">التقنيات</a>
+            <a href="#dishes" class="footer-link">أطباقي المميزة</a>
+            <a href="#menu" class="footer-link">القائمة</a>
+            <a href="#booking" class="footer-link">حجز موعد</a>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-title">روابط مهنية</h5>
+            <a href="https://www.tasty.co" target="_blank" rel="noopener" class="footer-link">وصفات حصرية — Tasty</a>
+            <a href="https://www.bonappetit.com" target="_blank" rel="noopener" class="footer-link">مجلة Bon Appétit</a>
+            <a href="https://www.chefsteps.com" target="_blank" rel="noopener" class="footer-link">تقنيات الطهي الحديثة</a>
+            <a href="https://www.worldchefs.org" target="_blank" rel="noopener" class="footer-link">الرابطة العالمية للطهاة</a>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-title">تواصل مباشر</h5>
+            <p class="footer-note mb-2">
+              <i class="fas fa-location-dot text-accent ms-2"></i> استوديو الطهي:
+              الرياض، حي الملقا
+            </p>
+            <p class="footer-note mb-2">
+              <i class="fas fa-envelope text-accent ms-2"></i>
+              <span dir="ltr">booking@chef-name.com</span>
+            </p>
+            <p class="footer-note mb-2">
+              <i class="fas fa-clock text-accent ms-2"></i> متاح للحجوزات:
+              4م - 11م
+            </p>
+            <a
+              href="https://wa.me/2XXXXXXXXXX"
+              target="_blank"
+              rel="noopener"
+              class="btn-solid mt-2"
+            >
+              <i class="fab fa-whatsapp me-1"></i> واتساب مباشر
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+          <p>
+            جميع الحقوق محفوظة &copy; 2026 | صُمم بشغف لرفع معايير الذوق الرفيع
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <button id="backToTop" aria-label="العودة للأعلى">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    <a
+      id="whatsappFloat"
+      href="https://wa.me/2XXXXXXXXXX"
+      target="_blank"
+      rel="noopener"
+      aria-label="تواصل عبر واتساب"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // شاشة التحميل
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          document.getElementById("preloader").classList.add("hidden");
+        }, 400);
+      });
+
+      AOS.init({ duration: 700, once: true, offset: 50 });
+
+      // الناف بار + شريط التقدم + زر العودة
+      const nav = document.querySelector(".navbar");
+      const progressBar = document.getElementById("scrollProgress");
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          const y = window.scrollY;
+          nav.classList.toggle("scrolled", y > 60);
+          backToTop.classList.toggle("show", y > 500);
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          progressBar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+        },
+        { passive: true }
+      );
+
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // إغلاق قائمة الموبايل عند الاختيار
+      const navCollapse = document.getElementById("navbarNav");
+      navCollapse.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (navCollapse.classList.contains("show")) {
+            bootstrap.Collapse.getInstance(navCollapse).hide();
+          }
+        });
+      });
+
+      // عدّاد الفوليو الثابت
+      const sections = document.querySelectorAll(".section, header.hero, footer");
+      const folioCurrent = document.getElementById("folioCurrent");
+      const folioObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const idx = Array.from(sections).indexOf(entry.target);
+              if (idx >= 0) {
+                const num = String(idx + 1).padStart(2, "0");
+                folioCurrent.textContent = num;
+              }
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      sections.forEach(function (s) {
+        folioObserver.observe(s);
+      });
+
+      // تبويبات القائمة
+      const menuTabs = document.querySelectorAll(".menu-tab");
+      const menuPanes = document.querySelectorAll(".menu-pane");
+      menuTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          menuTabs.forEach(function (t) {
+            t.classList.remove("active");
+          });
+          tab.classList.add("active");
+          menuPanes.forEach(function (pane) {
+            pane.classList.toggle("active", pane.id === tab.dataset.tab);
+          });
+        });
+      });
+
+      // تشغيل فيديو المطبخ
+      const master = document.getElementById("videoMaster");
+      const craftVideo = document.getElementById("craftVideo");
+      const craftPlay = document.getElementById("craftPlayBtn");
+      craftPlay.addEventListener("click", function () {
+        craftVideo.play();
+        master.classList.add("play");
+      });
+      craftVideo.addEventListener("play", function () {
+        master.classList.add("play");
+      });
+      craftVideo.addEventListener("pause", function () {
+        master.classList.remove("play");
+      });
+      craftVideo.addEventListener("ended", function () {
+        master.classList.remove("play");
+      });
+    </script>
+  </body>
+</html>
